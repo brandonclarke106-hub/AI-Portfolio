@@ -1,0 +1,13 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Inbox{% endblock %}
+{% block content %}
+<h1 class="mb-4">Inbox</h1>
+{% for item in inbox %}
+<article class="row-line">
+  <strong>{{ item.name }}</strong>, <a href="mailto:{{ item.email }}">{{ item.email }}</a>
+  <div class="text-secondary">{{ item.sent_at|date:"M j, Y" }}</div>
+  <div class="prose mt-2">{{ item.message|linebreaks }}</div>
+</article>
+{% empty %}<p>No messages yet.</p>
+{% endfor %}
+{% endblock %}

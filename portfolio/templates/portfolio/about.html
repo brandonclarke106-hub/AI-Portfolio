@@ -1,0 +1,15 @@
+{% extends "portfolio/base.html" %}{% load static %}
+{% block title %}About{% endblock %}
+{% block content %}
+<div class="row g-5">
+  <div class="col-lg-8">
+    <h1 class="mb-4">About me</h1>
+    <div class="prose">{% if profile.bio %}{{ profile.bio|linebreaks }}{% else %}<p class="todo">Bio coming soon.</p>{% endif %}</div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-accent" href="{% url 'portfolio:contact' %}">Contact me</a>
+      <a class="btn btn-line" href="{% url 'portfolio:skills' %}">See my skills</a>
+    </div>
+  </div>
+  {% if profile.photo %}<div class="col-lg-4"><img class="shot" src="{% static profile.photo %}" alt="{{ profile.name }}"></div>{% endif %}
+</div>
+{% endblock %}

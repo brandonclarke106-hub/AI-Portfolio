@@ -1,0 +1,15 @@
+{% load static %}<div class="row g-4">
+  {% for project in projects %}
+  <div class="col-md-6 col-lg-4">
+    <article class="project-card">
+      {% if project.image %}<img src="{% static project.image %}" alt="">{% endif %}
+      <div class="body">
+        <div class="category">{{ project.category }}</div>
+        <h3><a class="stretched-link" href="{{ project.get_absolute_url }}">{{ project.title }}</a></h3>
+        <p class="mb-0 {% if not project.summary %}todo{% endif %}">{{ project.summary|default:"Summary coming soon." }}</p>
+      </div>
+    </article>
+  </div>
+  {% empty %}<p class="todo">No projects yet.</p>
+  {% endfor %}
+</div>

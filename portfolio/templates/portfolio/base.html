@@ -1,0 +1,51 @@
+{% load static %}{% with page=request.resolver_match.url_name %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AI portfolio{% endblock %} | {{ profile.name }}</title>
+  <meta name="description" content="{% block description %}{{ profile.name }}. {{ profile.headline }}{% endblock %}">
+  <link rel="icon" href="{% static 'portfolio/img/favicon.svg' %}">
+  <link rel="stylesheet" href="{% static 'portfolio/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'portfolio/css/site.css' %}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="navbar navbar-expand-lg" aria-label="Main">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'portfolio:home' %}">{{ profile.name }}</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <div class="navbar-nav ms-auto gap-lg-2">
+        <a class="nav-link {% if page == 'home' %}active{% endif %}" href="{% url 'portfolio:home' %}">Home</a>
+        <a class="nav-link {% if page == 'about' %}active{% endif %}" href="{% url 'portfolio:about' %}">About</a>
+        <a class="nav-link {% if page == 'projects' or page == 'project_detail' %}active{% endif %}" href="{% url 'portfolio:projects' %}">Projects</a>
+        <a class="nav-link {% if page == 'skills' %}active{% endif %}" href="{% url 'portfolio:skills' %}">Skills</a>
+        <a class="nav-link {% if page == 'resume' %}active{% endif %}" href="{% url 'portfolio:resume' %}">Resume</a>
+        <a class="nav-link {% if page == 'contact' %}active{% endif %}" href="{% url 'portfolio:contact' %}">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+<main id="main">
+  {% block hero %}{% endblock %}
+  <div class="container">
+    {% for message in messages %}<div class="alert alert-success" role="status">{{ message }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+<footer>
+  <div class="container d-flex flex-wrap gap-3 justify-content-between">
+    <span>{{ profile.name }}</span>
+    <div class="d-flex flex-wrap gap-3">
+      {% include "portfolio/_profile_links.html" %}
+      {% if user.is_authenticated %}
+      <a href="{% url 'portfolio:inbox' %}">Inbox</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn-link p-0 text-white align-baseline">Log out</button></form>
+      {% else %}<a href="{% url 'login' %}">Owner login</a>{% endif %}
+    </div>
+  </div>
+</footer>
+<script src="{% static 'portfolio/js/bootstrap.bundle.min.js' %}"></script>
+</body>
+</html>{% endwith %}

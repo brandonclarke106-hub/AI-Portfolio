@@ -1,0 +1,16 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Home{% endblock %}
+{% block hero %}
+<div class="hero"><div class="container">
+  <h1>{{ profile.headline }}</h1>
+  <p class="lead mt-3">{{ profile.intro|default:"Here are my projects, the problems they solve, and what I learned building them." }}</p>
+  <div class="d-flex flex-wrap gap-2 mt-4">
+    <a class="btn btn-accent btn-lg" href="{% url 'portfolio:projects' %}">View projects</a>
+    <a class="btn btn-line btn-lg" href="{% url 'portfolio:resume' %}">Read resume</a>
+  </div>
+</div></div>
+{% endblock %}
+{% block content %}
+<h2 class="mb-4">Projects</h2>
+{% include "portfolio/_project_cards.html" %}
+{% endblock %}

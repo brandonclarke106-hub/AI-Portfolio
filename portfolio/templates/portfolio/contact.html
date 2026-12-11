@@ -1,0 +1,17 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<div class="row g-5">
+  <div class="col-lg-7">
+    <h1>Contact</h1>
+    <p class="lead mb-4">Have a question or an opportunity? Send me a message.</p>
+    <form method="post" novalidate>
+      {% include "portfolio/_form_fields.html" %}
+      <button class="btn btn-accent">Send message</button>
+    </form>
+  </div>
+  {% if profile.email or profile.github or profile.linkedin %}
+  <aside class="col-lg-4 offset-lg-1"><div class="facts"><h2>Find me online</h2><div class="d-flex flex-column gap-2">{% include "portfolio/_profile_links.html" %}</div></div></aside>
+  {% endif %}
+</div>
+{% endblock %}

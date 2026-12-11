@@ -1,0 +1,7 @@
+{% for category, skills in skill_groups.items %}
+<section class="row row-line g-2">
+  <h2 class="col-md-4 mb-0">{{ category }}</h2>
+  <ul class="col-md-8 list-unstyled mb-0">{% for skill in skills %}<li class="mb-1">{{ skill.name }}{% if skill.description %}<span class="text-secondary">: {{ skill.description }}</span>{% endif %}</li>{% endfor %}</ul>
+</section>
+{% empty %}<p class="todo">Coming soon.</p>
+{% endfor %}

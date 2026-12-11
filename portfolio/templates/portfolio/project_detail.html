@@ -1,0 +1,56 @@
+{% extends "portfolio/base.html" %}{% load static %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block description %}{{ project.summary|default:project.title }}{% endblock %}
+{% block content %}
+<div class="detail">
+  <div class="category">{{ project.category }}</div>
+  <h1>{{ project.title }}</h1>
+  <p class="lead mb-5 {% if not project.summary %}todo{% endif %}">{{ project.summary|default:"Summary coming soon." }}</p>
+
+  <div class="row g-5">
+    <div class="col-lg-8">
+      {% if project.image %}<img class="shot mb-5" src="{% static project.image %}" alt="{{ project.image_alt|default:'' }}">{% endif %}
+      {% if project.video %}
+      <section>
+        <h2>Watch the video</h2>
+        <video class="shot" controls preload="none" playsinline{% if project.video_cover %} poster="{% static project.video_cover %}"{% endif %} aria-label="{{ project.title }} video">
+          <source src="{% static project.video %}" type="video/mp4">
+          <a href="{% static project.video %}">Download the video</a>
+        </video>
+      </section>
+      {% endif %}
+      <div class="prose">
+        {% if project.description %}<section><h2>Overview</h2>{{ project.description|linebreaks }}</section>{% endif %}
+        {% include "portfolio/_section.html" with heading="Business problem" body=project.business_problem %}
+        <section>
+          <h2>Key features</h2>
+          {% if project.features_list %}<ul>{% for feature in project.features_list %}<li>{{ feature }}</li>{% endfor %}</ul>
+          {% else %}<p class="todo">Coming soon.</p>{% endif %}
+        </section>
+        {% include "portfolio/_section.html" with heading="My role" body=project.role %}
+        {% include "portfolio/_section.html" with heading="Biggest challenge" body=project.challenges %}
+        {% include "portfolio/_section.html" with heading="What I learned" body=project.lessons_learned %}
+      </div>
+    </div>
+    <aside class="col-lg-4">
+      <div class="facts">
+        <h2>Tools used</h2>
+        {% if project.tools_list %}<ul class="tags mb-4">{% for tool in project.tools_list %}<li>{{ tool }}</li>{% endfor %}</ul>
+        {% else %}<p class="todo mb-4">Coming soon.</p>{% endif %}
+        <h2>Links</h2>
+        {% if project.github_url or project.demo_url %}
+        <div class="d-grid gap-2">
+          {% if project.demo_url %}<a class="btn btn-accent" href="{{ project.demo_url }}" target="_blank" rel="noopener">View demo</a>{% endif %}
+          {% if project.github_url %}<a class="btn btn-line" href="{{ project.github_url }}" target="_blank" rel="noopener">View code on GitHub</a>{% endif %}
+        </div>
+        {% else %}<p class="todo mb-0">Coming soon.</p>{% endif %}
+      </div>
+    </aside>
+  </div>
+
+  <nav class="row-line d-flex flex-wrap justify-content-between gap-3 mt-4" aria-label="More projects">
+    <span>{% if previous %}Previous: <a href="{{ previous.get_absolute_url }}">{{ previous.title }}</a>{% endif %}</span>
+    <span>{% if next %}Next: <a href="{{ next.get_absolute_url }}">{{ next.title }}</a>{% endif %}</span>
+  </nav>
+</div>
+{% endblock %}

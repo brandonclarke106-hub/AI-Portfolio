@@ -1,0 +1,6 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<h1>Page not found</h1>
+<p class="lead">That page doesn't exist. <a href="{% url 'portfolio:projects' %}">See my projects</a> instead.</p>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% extends "portfolio/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<h1>Projects</h1>
+<p class="lead mb-5">Pick a project to see the problem, how I built it, and what I learned.</p>
+<h2 class="visually-hidden">All projects</h2>
+{% include "portfolio/_project_cards.html" %}
+{% endblock %}
