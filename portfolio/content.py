@@ -172,13 +172,6 @@ PROJECTS = [
         'image_alt': 'A grid of 24 handwritten digits with the guess the model made above each. One wrong guess is shown in orange.',
     },
     {
-        'slug': 'campus-skillswap',
-        'title': 'Campus SkillSwap',
-        'category': 'Web Development',
-        'tools_used': 'Python, Django',
-        'image': 'portfolio/img/projects/campus-skillswap.svg',
-    },
-    {
         'slug': 'langchain-agent',
         'title': 'LangChain Agent',
         'category': 'AI Agents',

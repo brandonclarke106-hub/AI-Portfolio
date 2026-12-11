@@ -18,9 +18,9 @@ class SiteTests(TestCase):
             with self.subTest(page=name):
                 self.assertEqual(self.client.get(reverse(f'portfolio:{name}')).status_code, 200)
 
-    def test_each_required_project_has_a_detail_page(self):
+    def test_each_project_has_a_detail_page(self):
         required = {'chatbot', 'n8n-agent-workflow', 'langchain-agent',
-                    'google-ai-studio-media', 'machine-learning', 'campus-skillswap'}
+                    'google-ai-studio-media', 'machine-learning'}
         self.assertLessEqual(required, set(Project.objects.values_list('slug', flat=True)))
         for project in Project.objects.all():
             with self.subTest(project=project.slug):
