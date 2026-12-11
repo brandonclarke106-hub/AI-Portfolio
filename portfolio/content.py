@@ -172,6 +172,37 @@ PROJECTS = [
         'image_alt': 'A grid of 24 handwritten digits with the guess the model made above each. One wrong guess is shown in orange.',
     },
     {
+        'slug': 'pickleball-league',
+        'title': 'Pickleball League Manager',
+        'category': 'Web Development',
+        'summary': 'A web app that plans a pickleball season, from game schedules and scores to the playoffs.',
+        'business_problem': (
+            'Running a league on paper means building schedules, collecting scores and working out standings by hand. '
+            'It takes hours, and it is easy to give one team more games than another.'
+        ),
+        'tools_used': 'Python, Django, PostgreSQL, HTML and CSS, Render, Claude',
+        'key_features': (
+            'Builds a full season schedule for up to 8 courts\n'
+            'Keeps the number of games as even as possible between teams\n'
+            'Catches scores that break pickleball rules\n'
+            'Creates standings and playoff brackets from the results\n'
+            'Lets players look up their league by name, while only administrators can make changes'
+        ),
+        'role': 'I built this app with Claude as my coding partner and put it online with Render.',
+        'challenges': (
+            'Making a fair schedule is harder than it looks. With an odd number of teams, someone always sits out, '
+            'and some teams ended up with two more games than others. The schedule now keeps every team within one game.'
+        ),
+        'lessons_learned': (
+            'An app that works on my computer can still break online. Every login and form failed on Render at first '
+            'because of a security setting, so now I test the live site too.'
+        ),
+        'github_url': 'https://github.com/brandonclarke106-hub/Django-Project-1',
+        'demo_url': 'https://django-project-1-6g4l.onrender.com/league/',
+        'image': 'portfolio/img/projects/pickleball-league.png',
+        'image_alt': 'The night planner page, with a form for players, courts and games next to the resulting schedule summary.',
+    },
+    {
         'slug': 'langchain-agent',
         'title': 'LangChain Agent',
         'category': 'AI Agents',
